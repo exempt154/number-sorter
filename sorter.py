@@ -39,17 +39,19 @@ def uniquenumgen(length,desiredrange):
 #sorting the numbers themselves
 def sortnum(li):
     counter = 0
-    while checkifsorted(li) == False:
+    state = False
+    while state == False:
         if li[counter] > li[counter+1]:
             temp = li[counter]
             li[counter]=li[counter+1]
             li[counter+1] = temp
-            temp = 0
         counter+= 1
         if counter > len(li)-2:
             counter = 0
+            state = checkifsorted(li)
     return li
 
 print(sortnum(uniquenumgen(desiredlength,desiredrange)))
+
 
 
